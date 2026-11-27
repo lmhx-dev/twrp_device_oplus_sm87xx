@@ -39,6 +39,7 @@ const std::unordered_map<int, ModelInfo> kModelInfoMap = {
     {23821, {"OnePlus", "OP5D0DL1", "OnePlus", "PJZ110",  "PJZ110",  "OnePlus_13",          "1"}}, // dodge CN
     {23893, {"OnePlus", "OP5D55L1", "OnePlus", "CPH2653", "CPH2653", "OnePlus_13",          "1"}}, // dodge GLO
     {24600, {"realme",  "RE6018L1", "realme",  "RMX5010", "RMX5010", "Realme_GT_7_Pro",     "0"}}, // RMX5010 CN
+    {24831, {"OnePlus", "OP60FFL1", "OnePlus", "PLK110",  "PLK110",  "OnePlus_15",          "0"}}, // RMX5010 prot 15 CN    
     {24620, {"realme",  "RE602CL1", "realme",  "RMX5090", "RMX5090", "Realme_GT_7_Pro_JS",  "0"}}, // RMX5090 CN
     {24670, {"realme",  "RE605FL1", "realme",  "RMX5011", "RMX5011", "Realme_GT_7_Pro",     "0"}}, // RMX5011 IN
     {24671, {"realme",  "RE605FL1", "realme",  "RMX5011", "RMX5011", "Realme_GT_7_Pro",     "0"}}, // RMX5011 EEA/RU
@@ -124,4 +125,12 @@ void vendor_load_properties() {
         default:
             OverrideProperty("twrp.se.no_sb", "false");
     }
+
+    // TEE HAL props from stock vendor build.prop.  Missing these makes
+    // gatekeeper probe the SPU path and leaves the TEE channel in a bad
+    // state, which later breaks keymint upgrade_key during metadata
+    // decryption.
+    OverrideProperty("vendor.gatekeeper.is_security_level_spu", "0");
+    OverrideProperty("vendor.gatekeeper.disable_spu", "true");
+    OverrideProperty("vendor.keymint.retry_timer", "5");
 }

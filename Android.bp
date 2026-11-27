@@ -6,3 +6,15 @@
 
 soong_namespace {
 }
+
+// 注: 强制刷写模式 (Force Flash) 的 payload-dumper-go 不在这里声明。
+//
+// 试过 cc_prebuilt_binary + PRODUCT_PACKAGES + TARGET_RECOVERY_DEVICE_MODULES
+// 的组合, 结果 soong 只生成了 system 变体 (android_arm64_armv8-a),
+// 始终没有 recovery 变体 (android_recovery_arm64_armv8-a), 二进制进不了
+// recovery ramdisk。
+//
+// 改为直接放在 recovery/root/system/bin/ —— 该目录由
+// build/make/core/Makefile 的 recovery_root_private 规则用 cp -rf 并入
+// recovery 根文件系统, 执行权限保留, 已在本机实测有效。
+// payload-dumper-go 只是静态预编译二进制, 不需要 soong 参与构建。

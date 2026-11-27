@@ -39,7 +39,6 @@ on init
     setprop sys.usb.configfs 1
     setprop prepdecrypt.setpatch true
     start vendor.boot-qti
-    start vendor.gatekeeper_default
 
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
@@ -51,6 +50,12 @@ on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
+    # libssd.so (qseecomd ssd_init_service) opens the ssd partition via
+    # /dev/block/bootdevice/by-name/ssd, which only exists after the
+    # bootdevice symlink above.  Starting qseecomd before that makes
+    # ssd_init_service fail and leaves the TEE listener unregistered.
+    wait /dev/block/bootdevice/by-name/ssd 10
+    start vendor.qseecomd
 
 on property:twrp.modules.loaded=true
     # Mount firmware
@@ -75,3 +80,4 @@ on twrp_secure_element && property:twrp.se.no_sb=false
 on property:vendor.sys.listeners.registered=true
     setprop sys.boot_completed 1
     start vendor.ssgtzd
+    start vendor.gatekeeper_default

@@ -5,5 +5,5 @@ service vendor.gatekeeper_default /vendor/bin/hw/android.hardware.gatekeeper-ser
     disabled
     seclabel u:r:recovery:s0
 
-on property:vendor.gatekeeper.is_security_level_spu=0
+on property:vendor.gatekeeper.is_security_level_spu=0 && property:vendor.sys.listeners.registered=true
     enable vendor.gatekeeper_default
