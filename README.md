@@ -17,9 +17,9 @@
 
 ```shell
 mkdir twrp && cd twrp
-repo init --depth=1 -u https://github.com/TWRP-Test/platform_manifest_twrp_aosp.git -b twrp-16.0
+repo init --depth=1 -u https://github.com/TWRP-Test/platform_manifest_twrp_aosp.git -b twrp-17.0
 repo sync
-git clone --depth=1 https://github.com/kmiit/twrp_device_oplus_sm87xx device/oplus/sm87xx
+git clone --depth=1 https://github.com/lmhx-dev/twrp_device_oplus_sm87xx device/oplus/sm87xx
 ```
 
 ```shell
